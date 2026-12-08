@@ -1,0 +1,256 @@
+.jcommand {
+    --jcommand-width: 600px;
+    --jcommand-radius: 12px;
+    --jcommand-background: #ffffff;
+    --jcommand-text: #222222;
+    --jcommand-muted: #667085;
+    --jcommand-accent: #3366ff;
+    --jcommand-overlay: rgba(0, 0, 0, 0.5);
+    --jcommand-z-index: 9999;
+    --jcommand-border: #e4e7ec;
+    --jcommand-highlight: #eef2ff;
+    --jcommand-font: "Segoe UI", Helvetica, Arial, sans-serif;
+    position: fixed;
+    inset: 0;
+    z-index: var(--jcommand-z-index);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 16px 16px;
+    color: var(--jcommand-text);
+    font-family: var(--jcommand-font);
+}
+
+.jcommand[hidden] {
+    display: none !important;
+}
+
+.jcommand-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--jcommand-overlay);
+}
+
+.jcommand-dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--jcommand-width), 100%);
+    max-height: min(70vh, 560px);
+    overflow: hidden;
+    background: var(--jcommand-background);
+    border: 1px solid var(--jcommand-border);
+    border-radius: var(--jcommand-radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+}
+
+.jcommand-crumb,
+.jcommand-input,
+.jcommand-footer {
+    padding: 12px 16px;
+}
+
+.jcommand-crumb {
+    color: var(--jcommand-muted);
+    font-size: 13px;
+    border-bottom: 1px solid var(--jcommand-border);
+}
+
+.jcommand-input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+}
+
+.jcommand-list {
+    overflow: auto;
+    padding: 6px 0;
+    border-top: 1px solid var(--jcommand-border);
+}
+
+.jcommand-group {
+    padding: 8px 16px 4px;
+    color: var(--jcommand-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.jcommand-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.jcommand-option.jcommand-active {
+    background: var(--jcommand-highlight);
+}
+
+.jcommand-disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.jcommand-title {
+    flex: 1;
+}
+
+.jcommand-description {
+    color: var(--jcommand-muted);
+    font-size: 13px;
+}
+
+.jcommand-option kbd {
+    padding: 2px 6px;
+    border: 1px solid var(--jcommand-border);
+    border-radius: 6px;
+    color: var(--jcommand-muted);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.jcommand-empty,
+.jcommand-footer,
+.jcommand-confirm p {
+    color: var(--jcommand-muted);
+}
+
+.jcommand-empty,
+.jcommand-form,
+.jcommand-confirm {
+    padding: 12px 16px;
+}
+
+.jcommand-form label,
+.jcommand-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.jcommand-form label {
+    flex-direction: column;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.jcommand-form input,
+.jcommand-form select,
+.jcommand-actions button {
+    border: 1px solid var(--jcommand-border);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.jcommand-form input,
+.jcommand-form select {
+    min-height: 36px;
+    padding: 6px 8px;
+}
+
+.jcommand-actions {
+    justify-content: flex-end;
+}
+
+.jcommand-actions button {
+    min-height: 36px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.jcommand-footer {
+    border-top: 1px solid var(--jcommand-border);
+    font-size: 12px;
+}
+
+.jcommand-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.jcommand-option:focus-visible,
+.jcommand-input:focus-visible,
+.jcommand-actions button:focus-visible,
+.jcommand-form input:focus-visible,
+.jcommand-form select:focus-visible {
+    outline: 2px solid var(--jcommand-accent);
+    outline-offset: 2px;
+}
+
+.jcommand[data-theme="dark"] {
+    --jcommand-background: #1c1f26;
+    --jcommand-text: #f2f4f7;
+    --jcommand-muted: #98a2b3;
+    --jcommand-accent: #84a9ff;
+    --jcommand-overlay: rgba(0, 0, 0, 0.62);
+    --jcommand-border: #344054;
+    --jcommand-highlight: #243046;
+}
+
+@media (prefers-color-scheme: dark) {
+    .jcommand[data-theme="auto"] {
+        --jcommand-background: #1c1f26;
+        --jcommand-text: #f2f4f7;
+        --jcommand-muted: #98a2b3;
+        --jcommand-accent: #84a9ff;
+        --jcommand-overlay: rgba(0, 0, 0, 0.62);
+        --jcommand-border: #344054;
+        --jcommand-highlight: #243046;
+    }
+}
+
+.jcommand[data-theme="terminal"] {
+    --jcommand-background: #0c1110;
+    --jcommand-text: #b6f5c3;
+    --jcommand-muted: #6fbf7b;
+    --jcommand-accent: #b6f5c3;
+    --jcommand-overlay: rgba(0, 0, 0, 0.72);
+    --jcommand-border: #1e3a2a;
+    --jcommand-highlight: #14261b;
+    --jcommand-radius: 0px;
+    --jcommand-font: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.jcommand[data-theme="minimal"] {
+    --jcommand-radius: 0px;
+    --jcommand-overlay: transparent;
+    --jcommand-highlight: transparent;
+    --jcommand-border: currentColor;
+}
+
+.jcommand[data-theme="minimal"] .jcommand-dialog {
+    box-shadow: none;
+}
+
+.jcommand[data-theme="unstyled"] {
+    --jcommand-background: transparent;
+    --jcommand-text: inherit;
+    --jcommand-muted: inherit;
+    --jcommand-accent: currentColor;
+    --jcommand-overlay: transparent;
+    --jcommand-border: currentColor;
+    --jcommand-highlight: transparent;
+    --jcommand-radius: 0px;
+    --jcommand-font: inherit;
+}
+
+.jcommand[data-theme="unstyled"] .jcommand-dialog {
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jcommand,
+    .jcommand * {
+        scroll-behavior: auto;
+    }
+}

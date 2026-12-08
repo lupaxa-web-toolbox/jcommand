@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>jcommand advanced</title>
+    <link rel="stylesheet" href="../css/jcommand.css">
+    <style>
+        body { margin: 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #222; background: #f6f7f9; }
+        body.dark { color: #f2f4f7; background: #1c1f26; }
+        main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+        button, select { font: inherit; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Advanced palette</h1>
+        <p>Open the palette and try <kbd>= 2 + 2</kbd>, a theme submenu, or <kbd>@</kbd> to search the sample users.</p>
+        <p><button type="button" id="open-palette">Open palette</button></p>
+        <p id="status" aria-live="polite"></p>
+        <label>Theme preview
+            <select id="theme">
+                <option>auto</option>
+                <option>light</option>
+                <option>dark</option>
+                <option>terminal</option>
+                <option>minimal</option>
+                <option>unstyled</option>
+            </select>
+        </label>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/jcommand.js"></script>
+    <script>
+        $(function () {
+            var users = [
+                { id: 1, username: "ada", email: "ada@example.com" },
+                { id: 2, username: "grace", email: "grace@example.com" }
+            ];
+
+            function setTheme(name) {
+                $("body").toggleClass("dark", name === "dark");
+                $.jcommand({ theme: name });
+                $("#theme").val(name);
+                $("#status").text("Theme set to " + name + ".");
+            }
+
+            $("#open-palette").on("click", function () {
+                $.jcommand.open();
+            });
+            $("#theme").on("change", function () {
+                setTheme(this.value);
+            });
+
+            $.jcommand({
+                shortcut: "mod+k",
+                theme: "auto",
+                scanLinks: false
+            });
+
+            $.jcommand.register({
+                id: "theme",
+                title: "Change theme",
+                group: "Appearance",
+                children: [
+                    { title: "Light mode", action: function () { setTheme("light"); } },
+                    { title: "Dark mode", action: function () { setTheme("dark"); } },
+                    { title: "System default", action: function () { setTheme("auto"); } },
+                    { title: "Terminal", action: function () { setTheme("terminal"); } },
+                    { title: "Minimal", action: function () { setTheme("minimal"); } }
+                ]
+            });
+
+            $.jcommand.register({
+                id: "create-user",
+                title: "Create user",
+                group: "Users",
+                arguments: [
+                    { name: "username", type: "text", required: true },
+                    { name: "email", type: "email", required: true },
+                    { name: "role", type: "select", options: ["member", "moderator", "admin"] }
+                ],
+                action: function (args) {
+                    $("#status").text("Created " + args.username + " as " + (args.role || "member") + ".");
+                }
+            });
+
+            $.jcommand.register({
+                id: "clear-cache",
+                title: "Clear cache",
+                group: "Actions",
+                confirm: "Clear the local command history?",
+                action: function () {
+                    $.jcommand.clearHistory();
+                    $("#status").text("History cleared.");
+                }
+            });
+
+            $.jcommand.provider({
+                prefix: "@",
+                name: "Users",
+                debounce: 250,
+                search: function (query) {
+                    return new Promise(function (resolve) {
+                        window.setTimeout(function () {
+                            resolve(users.filter(function (user) {
+                                return !query || user.username.indexOf(query.toLowerCase()) !== -1;
+                            }).map(function (user) {
+                                return {
+                                    title: user.username,
+                                    description: user.email,
+                                    url: "#user-" + user.id
+                                };
+                            }));
+                        }, 300);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

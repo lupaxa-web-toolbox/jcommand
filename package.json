@@ -1,0 +1,10 @@
+{
+  "name": "jcommand",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>jcommand</title>
+    <link rel="stylesheet" href="../css/jcommand.css">
+    <style>
+        body { margin: 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #222; background: #f6f7f9; }
+        body.dark { color: #f2f4f7; background: #1c1f26; }
+        main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+        a { color: #3366ff; }
+        nav { display: flex; gap: 16px; margin: 24px 0; }
+        button { font: inherit; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>jcommand</h1>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>Cmd</kbd>+<kbd>K</kbd>. The palette lists these links on its own.</p>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#users">Users</a>
+            <a href="#settings">Settings</a>
+        </nav>
+        <p>
+            <button type="button" id="export" data-jcommand="Export data" data-jcommand-group="Actions" data-jcommand-keywords="csv spreadsheet">Export</button>
+            <button type="button" id="open-palette">Open palette</button>
+        </p>
+        <p id="status" aria-live="polite"></p>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/jcommand.js"></script>
+    <script>
+        $(function () {
+            $("#export").on("click", function () {
+                $("#status").text("Exported the current page.");
+            });
+            $("#open-palette").on("click", function () {
+                $.jcommand.open();
+            });
+            $.jcommand({
+                shortcut: "mod+k",
+                theme: "auto",
+                scanLinks: true,
+                commands: [
+                    {
+                        id: "print",
+                        title: "Print this page",
+                        group: "Actions",
+                        keywords: ["printer", "paper", "pdf"],
+                        action: function () { window.print(); }
+                    },
+                    {
+                        id: "darkmode",
+                        title: "Toggle dark mode",
+                        group: "Appearance",
+                        keywords: ["theme", "drk"],
+                        action: function () { $("body").toggleClass("dark"); }
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

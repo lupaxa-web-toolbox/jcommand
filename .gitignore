@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+
+# Cursor
+.cursor/
+.superpowers/
+.worktrees/
+cursor-docs
+
+# JavaScript
+node_modules/
+
+# Make
+.makefiles/

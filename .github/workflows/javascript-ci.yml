@@ -1,0 +1,85 @@
+name: JavaScript CI
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - ".github/workflows/javascript-ci.yml"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/yarn.lock"
+      - "**/pnpm-lock.yaml"
+      - "Makefile"
+  pull_request:
+    branches:
+      - "master"
+    paths:
+      - ".github/workflows/javascript-ci.yml"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/yarn.lock"
+      - "**/pnpm-lock.yaml"
+      - "Makefile"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  node-versions:
+    name: Node.js Versions
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.get-versions.outputs.latest-versions }}
+    steps:
+      - name: Get Node.js Versions
+        id: get-versions
+        uses: lupaxa-actions-toolbox/get-language-versions@7dda2912be25435b135d3b1b25eefe0b23801f2a  # v0.1.5
+        with:
+          language: node
+          min-version: "22"
+          remove-patch-version: true
+
+  javascript-ci:
+    name: Lint & Test
+    needs:
+      - node-versions
+    uses: the-lupaxa-project/workflows/.github/workflows/reusable-javascript-makefile-ci.yml@master
+    secrets: inherit
+    with:
+      node-versions: ${{ needs.node-versions.outputs.versions }}
+
+  generate-workflow-summary:
+    name: Generate Workflow Summary
+    needs:
+      - javascript-ci
+    if: always()
+    uses: the-lupaxa-project/workflows/.github/workflows/reusable-workflow-summary.yml@master
+
+  generate-workflow-notifications:
+    name: Generate Workflow Notifications
+    needs:
+      - generate-workflow-summary
+    if: always()
+    uses: the-lupaxa-project/workflows/.github/workflows/reusable-workflow-notifier.yml@master
+    with:
+      notify_on_results: "failure,timed_out"
+    secrets:
+      slack_webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
