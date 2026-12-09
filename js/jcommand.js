@@ -434,6 +434,21 @@
         });
     }
 
+    function isNavigableUrl(href) {
+        var parsed;
+        var protocol;
+        try {
+            parsed = new URL(href, window.location.href);
+        } catch (error) {
+            return false;
+        }
+        protocol = parsed.protocol;
+        if (protocol === "http:" || protocol === "https:" || protocol === "mailto:") {
+            return true;
+        }
+        return protocol === "file:" && window.location.protocol === "file:";
+    }
+
     function discover() {
         Object.keys(state.commands).forEach(function (id) {
             var source = state.commands[id].source;
@@ -452,7 +467,7 @@
                 }
                 href = $(element).attr("href");
                 title = $.trim($(element).text());
-                if (!href || href.indexOf("javascript:") === 0 || !title) {
+                if (!href || !title || !isNavigableUrl(href)) {
                     return;
                 }
                 command = normalize({
